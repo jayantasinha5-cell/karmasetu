@@ -595,17 +595,24 @@ BASE_HTML = """
             border-bottom: 1px solid #e2e8f0;
             padding: 12px 0;
         }
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #eef2ff;
-            color: var(--indigo-main);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .brand-logo-img {
+            height: 40px;
+            width: auto;
+            max-width: 130px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #ffffff;
+            padding: 2px;
+        }
+        .brand-highlight {
+            display: inline-block;
+            background: linear-gradient(120deg, #ffe066 0%, #ffc078 100%);
+            color: #3b1407;
             font-weight: 800;
-            font-size: 1.15rem;
+            padding: 2px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
         .nav-link-item {
             color: #334155;
@@ -699,10 +706,10 @@ BASE_HTML = """
 <nav class="top-nav sticky-top shadow-xs">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
         <a href="/" class="d-flex align-items-center text-decoration-none gap-2">
-            <span class="brand-logo">K</span>
+            <img src="{{ url_for('static', filename='kormosetu.png') }}" alt="Kormosetu Logo" class="brand-logo-img">
             <div>
-                <div class="fw-bold text-dark lh-1">KormoSetu</div>
-                <small class="text-muted" style="font-size: 0.72rem;">Staffing &amp; Job Portal</small>
+                <span class="brand-highlight" style="font-size: 1.05rem;">Kormosetu</span>
+                <div class="text-muted" style="font-size: 0.72rem;">Staffing &amp; Job Portal</div>
             </div>
         </a>
 
@@ -786,9 +793,11 @@ HOME_CONTENT = """
 <div class="hero-box shadow-sm mb-4">
     <div class="row align-items-center g-4">
         <div class="col-lg-7">
-            <span class="badge rounded-pill bg-white bg-opacity-15 text-light mb-3 px-3 py-2">
-                Trusted Platform for Companies, Businesses &amp; Job Seekers
-            </span>
+            <div class="d-inline-flex align-items-center gap-2 bg-white text-dark px-3 py-2 rounded-3 shadow-sm mb-3">
+                <img src="{{ url_for('static', filename='kormosetu.png') }}" alt="Kormosetu Logo" style="height: 28px; width: auto; object-fit: contain;">
+                <span class="brand-highlight" style="font-size: 1rem;">Kormosetu</span>
+                <span class="small fw-semibold text-muted">Trusted Staffing &amp; Job Portal</span>
+            </div>
             <h3 class="fw-bold display-6 mb-3">“Work is not just a way to earn a living; it’s an opportunity to turn your dreams into reality. Love what you do, value your skills, and give your best every day. Success will surely knock on your door one day.” ✨</h3>
             <p class="text-light opacity-90 mb-4">
                 Employers can post jobs and access Workers &amp; Staff after <strong>Employer Login</strong> under our <strong>100% FREE Company &amp; Business Plan</strong>.
@@ -1771,7 +1780,7 @@ def home():
     today = date.today()
     return render_page(
         HOME_CONTENT,
-        title="KormoSetu - Staffing & Job Portal",
+        title="Kormosetu - Staffing & Job Portal",
         active_page="home",
         is_employer=is_employer_logged_in(u),
         today_str=today.strftime("%Y-%m-%d"),
@@ -1792,7 +1801,7 @@ def employer_home():
 
     return render_page(
         EMPLOYER_HOME_CONTENT,
-        title="Employer Home - KormoSetu",
+        title="Employer Home - Kormosetu",
         active_page="employer_home",
         employer=u,
         received_apps=received_apps,
@@ -1837,7 +1846,7 @@ def jobs_list():
 
     return render_page(
         JOBS_CONTENT,
-        title="Find Jobs - KormoSetu",
+        title="Find Jobs - Kormosetu",
         active_page="jobs",
         jobs=jobs,
         q=q,
@@ -1899,7 +1908,7 @@ def new_job():
 
     return render_page(
         NEW_JOB_CONTENT,
-        title="Post New Job - KormoSetu",
+        title="Post New Job - Kormosetu",
         active_page="post_job",
         default_company=(u.company_name or "") if u else "",
         default_phone=(u.phone or "") if u else "",
@@ -1949,7 +1958,7 @@ def apply_job(job_id):
 
     wa_msg = (
         f"Hello {job.company_name}, I have applied for the post of *{job.title}* "
-        f"({job.location}) on KormoSetu.\n"
+        f"({job.location}) on Kormosetu.\n"
         f"Name: {u.name}\n"
         f"Phone: {u.phone}"
     )
@@ -1993,7 +2002,7 @@ def workers_list():
     sinfo = get_subscription_info(u)
     return render_page(
         WORKERS_CONTENT,
-        title="Find Workers & Staff - KormoSetu",
+        title="Find Workers & Staff - Kormosetu",
         active_page="workers",
         workers=workers,
         q=q,
@@ -2037,7 +2046,7 @@ def plans_page():
     today = date.today()
     return render_page(
         PLANS_CONTENT,
-        title="Duration & Plans - KormoSetu",
+        title="Duration & Plans - Kormosetu",
         active_page="plans",
         today_str=today.strftime("%Y-%m-%d"),
         exp_30=(today + timedelta(days=30)).strftime("%Y-%m-%d"),
@@ -2138,7 +2147,7 @@ def auth_page():
 
     return render_page(
         AUTH_CONTENT,
-        title="Login / Register - KormoSetu",
+        title="Login / Register - Kormosetu",
         active_page="home",
         mode=mode,
         role=role,
