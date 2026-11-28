@@ -716,21 +716,16 @@ BASE_HTML = """
             <a href="/" class="nav-link-item {% if active_page == 'home' %}active{% endif %}">Home</a>
             <a href="/jobs" class="nav-link-item {% if active_page == 'jobs' %}active{% endif %}">Find Jobs</a>
 
-            {% if not hide_employer_and_plans_tab %}
-                {% if is_emp %}
-                    <a href="/employer" class="nav-link-item {% if active_page == 'employer_home' %}active{% endif %}">
-                        <i class="fa-solid fa-house-user me-1"></i>Employer Home
-                        {% if recv_cnt > 0 %}
-                            <span class="badge bg-success ms-1">{{ recv_cnt }}</span>
-                        {% endif %}
-                    </a>
-                {% else %}
-                    <a href="/auth?mode=login&role=employer" class="nav-link-item">
-                        <i class="fa-solid fa-building me-1"></i>Employer Login
-                    </a>
-                {% endif %}
-                <a href="/plans" class="nav-link-item {% if active_page == 'plans' %}active{% endif %}">Duration &amp; Plans</a>
+            {% if is_emp %}
+                <a href="/employer" class="nav-link-item {% if active_page == 'employer_home' %}active{% endif %}">
+                    <i class="fa-solid fa-house-user me-1"></i>Employer Home
+                    {% if recv_cnt > 0 %}
+                        <span class="badge bg-success ms-1">{{ recv_cnt }}</span>
+                    {% endif %}
+                </a>
             {% endif %}
+
+            <a href="/plans" class="nav-link-item {% if active_page == 'plans' %}active{% endif %}">Duration &amp; Plans</a>
 
             <a href="/admin" class="nav-link-item {% if active_page == 'admin' %}active{% endif %} text-primary">
                 <i class="fa-solid fa-shield-halved me-1"></i>Admin Login
@@ -746,9 +741,7 @@ BASE_HTML = """
                 <a href="/logout" class="btn btn-outline-danger btn-sm fw-semibold">Logout</a>
             {% else %}
                 <a href="/auth?mode=login&role=jobseeker" class="btn btn-outline-secondary btn-sm fw-semibold">Job Seeker Login</a>
-                {% if not hide_employer_and_plans_tab %}
-                    <a href="/auth?mode=login&role=employer" class="btn btn-indigo btn-sm px-3">Employer Login</a>
-                {% endif %}
+                <a href="/auth?mode=login&role=employer" class="btn btn-indigo btn-sm px-3">Employer Login</a>
             {% endif %}
         </div>
     </div>
@@ -822,8 +815,8 @@ HOME_CONTENT = """
         </div>
 
         <div class="col-lg-5">
-            <div class="bg-white text-dark rounded-4 p-4 shadow">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="bg-white text-dark rounded-4 p-4 shadow mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-primary-subtle text-primary fw-bold">Company &amp; Business Plan</span>
                     <span class="free-pill">100% FREE</span>
                 </div>
@@ -832,7 +825,7 @@ HOME_CONTENT = """
                 <ul class="list-unstyled small mb-3">
                     <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Company &amp; Business Plan is completely FREE</li>
                     <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Direct WhatsApp &amp; Call connection on Apply</li>
-                    <li><i class="fa-solid fa-check text-success me-2"></i>Job Seeker plans: ₹99 (30 Days) &amp; ₹169 (60 Days)</li>
+                    <li><i class="fa-solid fa-check text-success me-2"></i>Access Worker Profiles &amp; Applications</li>
                 </ul>
                 {% if is_employer %}
                     <a href="/employer" class="btn btn-indigo w-100">Open Employer Home</a>
@@ -840,6 +833,75 @@ HOME_CONTENT = """
                     <a href="/auth?mode=login&role=employer" class="btn btn-indigo w-100"><i class="fa-solid fa-lock me-1"></i>Employer Login to Post a Job</a>
                 {% endif %}
             </div>
+
+            <div class="bg-white text-dark rounded-4 p-4 shadow">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-success-subtle text-success fw-bold">Job Seeker Plans</span>
+                    <span class="badge bg-dark text-white">₹99 / ₹169</span>
+                </div>
+                <div class="row g-2 mb-3 small">
+                    <div class="col-6">
+                        <div class="border rounded-3 p-2 bg-light">
+                            <div class="fw-bold">1 Month (30d)</div>
+                            <div class="text-primary fw-bold fs-6">₹99</div>
+                            <div class="text-muted" style="font-size:0.75rem;">Till {{ exp_30 }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded-3 p-2 bg-light">
+                            <div class="fw-bold">2 Months (60d)</div>
+                            <div class="text-success fw-bold fs-6">₹169</div>
+                            <div class="text-muted" style="font-size:0.75rem;">Till {{ exp_60 }}</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="/plans" class="btn btn-emerald w-100 btn-sm py-2">Choose Job Seeker Plan</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PLANS OVERVIEW SECTION ON HOME PAGE -->
+<div class="row g-4 mb-2" id="home-plans">
+    <div class="col-lg-6">
+        <div class="card-box p-4 h-100 border-primary border-2">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h4 class="fw-bold mb-0">Company &amp; Business Plan</h4>
+                <span class="free-pill">100% FREE</span>
+            </div>
+            <p class="text-muted small mb-3">For companies, showrooms, shops, and local businesses hiring staff.</p>
+            <ul class="list-unstyled small mb-4">
+                <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Post jobs across 55+ categories</li>
+                <li class="mb-1"><i class="fa-solid fa-check text-success me-2"></i>Receive applications &amp; direct Call / WhatsApp</li>
+                <li><i class="fa-solid fa-check text-success me-2"></i>Search &amp; contact Workers &amp; Staff</li>
+            </ul>
+            <a href="/auth?mode=register&role=employer" class="btn btn-indigo w-100 py-2 fw-bold">Register Company / Business (FREE)</a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card-box p-4 h-100 border-success border-2">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h4 class="fw-bold mb-0">Job Seeker Subscription Plans</h4>
+                <span class="badge bg-success-subtle text-success fw-bold">Active Unlock</span>
+            </div>
+            <p class="text-muted small mb-3">Unlock full job details, company contact, and direct Apply via Call &amp; WhatsApp.</p>
+            <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                    <div class="border rounded-3 p-3 h-100 bg-light">
+                        <div class="fw-bold">1 Month Plan</div>
+                        <div class="fs-4 fw-bold text-primary">₹99</div>
+                        <div class="small text-muted">30 Days validity (Till {{ exp_30 }})</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="border rounded-3 p-3 h-100 bg-light">
+                        <div class="fw-bold">2 Months Plan</div>
+                        <div class="fs-4 fw-bold text-success">₹169</div>
+                        <div class="small text-muted">60 Days validity (Till {{ exp_60 }})</div>
+                    </div>
+                </div>
+            </div>
+            <a href="/plans" class="btn btn-emerald w-100 py-2 fw-bold">View All Plans &amp; Select</a>
         </div>
     </div>
 </div>
@@ -1223,7 +1285,6 @@ JOBS_CONTENT = """
             </div>
         </div>
     </div>
-    {% endif %}
     {% else %}
     <div class="col-12 text-center py-5 bg-white rounded-4 border">
         <p class="text-muted mb-0">No jobs matched your filter.</p>
@@ -1558,7 +1619,7 @@ AUTH_CONTENT = """
     <div class="col-md-6 col-lg-5">
         <div class="card-box p-4 shadow-sm">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="fw-bold mb-0">{% if mode == 'register' %}Register Request{% else %}{{ 'Employer Login' if role == 'employer' else 'Login' }}{% endif %}</h4>
+                <h4 class="fw-bold mb-0">{% if mode == 'register' %}Register Request{% else %}{{ 'Employer Login' if role == 'employer' else 'Job Seeker Login' }}{% endif %}</h4>
                 <span class="free-pill">Business Plan FREE</span>
             </div>
             <div class="btn-group w-100 mb-3">
@@ -1873,7 +1934,6 @@ def apply_job(job_id):
         if employer_obj:
             target_employer_id = employer_obj.id
 
-    # Employer-er phone number ber kora (job post-er contact_phone athoba employer account phone)
     emp_phone = (job.contact_phone or "").strip() or (employer_obj.phone if employer_obj else "")
 
     existing = JobApplication.query.filter_by(job_id=job.id, applicant_id=u.id).first()
@@ -1901,7 +1961,6 @@ def apply_job(job_id):
     wa_url = build_wa_url(emp_phone, wa_msg)
     tel_url = build_tel_url(emp_phone)
 
-    # Save howar sathe sathe APK-te direct WhatsApp o Call korar page dekhabe
     return render_page(
         APPLY_CONNECT_CONTENT,
         title="Application Saved - Connect Employer",
