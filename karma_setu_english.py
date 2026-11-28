@@ -77,8 +77,7 @@ CATEGORY_SUBCATEGORIES = {
 
 DEFAULT_CATEGORIES = list(CATEGORY_SUBCATEGORIES.keys())
 JOB_TYPES = ["Full-Time", "Part-Time", "Daily Wage", "Contract"]
-HIDE_EMPLOYER_AND_PLANS_TAB = True
-SHOW_FULL_JOB_DETAILS_ON_FIND_JOBS = True  # True করা হলো যাতে Approved Job Seeker Apply করে Direct Call/WhatsApp করতে পারে
+SHOW_FULL_JOB_DETAILS_ON_FIND_JOBS = True
 
 
 # ---------------- DATABASE MODELS ---------------- #
@@ -437,11 +436,11 @@ def seed_initial_data():
     db.session.commit()
 
 
-with app.app_context():
-    try:
+try:
+    with app.app_context():
         seed_initial_data()
-    except Exception:
-        pass
+except Exception:
+    pass
 
 
 # ---------------- SUBSCRIPTION & HELPERS ---------------- #
@@ -565,7 +564,6 @@ app.jinja_env.globals.update(
     subcategories_map_fn=get_category_subcategories_map,
     job_types_list=JOB_TYPES,
     employer_received_apps_count_fn=employer_received_apps_count_fn,
-    hide_employer_and_plans_tab=HIDE_EMPLOYER_AND_PLANS_TAB,
     show_full_job_details=SHOW_FULL_JOB_DETAILS_ON_FIND_JOBS,
     build_wa_url_fn=build_wa_url,
     build_tel_url_fn=build_tel_url,
@@ -946,7 +944,6 @@ APPLY_CONNECT_CONTENT = """
 
 {% if auto_open_wa and wa_url %}
 <script>
-    // Android APK WebView ও Mobile Browser-এ ১ সেকেন্ড পরেই সরাসরি WhatsApp ওপেন করবে
     setTimeout(function() {
         window.location.href = {{ wa_url | tojson }};
     }, 900);
@@ -970,7 +967,6 @@ EMPLOYER_HOME_CONTENT = """
     </div>
 </div>
 
-<!-- RECEIVED JOB APPLICATIONS ON EMPLOYER HOME PAGE -->
 <div class="card-box p-4 mb-4 border-success border-2 shadow-xs" id="received-applications">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h5 class="fw-bold mb-0"><i class="fa-solid fa-inbox text-success me-2"></i>Received Job Applications ({{ received_apps|length }})</h5>
@@ -1021,7 +1017,6 @@ EMPLOYER_HOME_CONTENT = """
     {% endif %}
 </div>
 
-<!-- POST A NEW JOB ON EMPLOYER HOME PAGE -->
 <div class="card-box p-4 mb-4 shadow-xs" id="post-job-box">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
@@ -1095,7 +1090,6 @@ EMPLOYER_HOME_CONTENT = """
     </form>
 </div>
 
-<!-- MY POSTED JOBS -->
 <div class="card-box p-4 shadow-xs">
     <h5 class="fw-bold mb-3"><i class="fa-solid fa-briefcase text-primary me-2"></i>My Posted Jobs ({{ my_jobs|length }})</h5>
     {% if my_jobs %}
@@ -1285,6 +1279,7 @@ JOBS_CONTENT = """
             </div>
         </div>
     </div>
+    {% endif %}
     {% else %}
     <div class="col-12 text-center py-5 bg-white rounded-4 border">
         <p class="text-muted mb-0">No jobs matched your filter.</p>
